@@ -50,9 +50,9 @@ async function callGroq(prompt: string, model: string, temperature: number = 0.7
 /**
  * Determine which provider to use based on model name
  */
-function getProvider(model: string): "openai" | "groq" {
+export function getProvider(model: string): "openai" | "groq" {
   // Groq models start with: llama-, mixtral-, gemma, qwen
-  const groqPrefixes = ["llama-", "mixtral-", "gemma", "qwen"];
+  const groqPrefixes = ["llama-", "mixtral-", "gemma", "qwen", "openai/gpt-oss-"];
   if (groqPrefixes.some(prefix => model.startsWith(prefix))) {
     return "groq";
   }
