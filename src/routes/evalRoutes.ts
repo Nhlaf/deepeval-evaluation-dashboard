@@ -1,5 +1,5 @@
 import { Router, Request, Response, NextFunction } from "express";
-import { callLLM } from "../services/llmClient.js";
+import { callLLM, getProvider } from "../services/llmClient.js";
 import { evalWithMetric, evalWithFields, evalFaithfulness } from "../services/evalClient.js";
 import { retrieveContext } from "../services/ragService.js";
 import { ENV } from "../config/env.js";
@@ -65,8 +65,7 @@ router.post(
     console.log("LLM Response:", llmResponse);
 
     // Determine provider based on model
-    const provider = effectiveModel.startsWith("llama-") || effectiveModel.startsWith("mixtral-") || 
-                     effectiveModel.startsWith("gemma") || effectiveModel.startsWith("qwen") ? "groq" : "openai";
+    const provider = getProvider(effectiveModel);
 
     // Evaluate with DeepEval using specified metric
     // For LLM-only (no RAG), answer_relevancy makes most sense
@@ -160,8 +159,7 @@ ANSWER:`;
     const llmResponse = await callLLM(ragPrompt, effectiveModel, effectiveTemperature);
 
     // Determine provider based on model
-    const provider = effectiveModel.startsWith("llama-") || effectiveModel.startsWith("mixtral-") || 
-                     effectiveModel.startsWith("gemma") || effectiveModel.startsWith("qwen") ? "groq" : "openai";
+    const provider = getProvider(effectiveModel);
 
     // 4. Evaluate using specified metric
     // For RAG, we have context (as array) and output
