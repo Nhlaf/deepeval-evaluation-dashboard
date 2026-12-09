@@ -4,6 +4,19 @@ A web dashboard for evaluating LLM responses with [DeepEval](https://github.com/
 
 The app has a React + TypeScript frontend, an Express + TypeScript API, and a Python FastAPI evaluation service. The browser talks to Express; Express coordinates model calls and forwards evaluations to the Python service.
 
+
+## At a glance: the problem and the solution
+
+**Problem:** LLM and RAG outputs can sound convincing while being irrelevant, unsupported or incorrect. Teams need a repeatable way to inspect response quality instead of relying only on manual checks.
+
+**What I built:** A React/TypeScript dashboard backed by Express and a Python FastAPI evaluation service, with workflows for LLM evaluation, RAG evaluation and scoring an existing response using DeepEval metrics.
+
+**Evidence of work:** Real screenshots show the dashboard, reachable services and FastAPI Swagger endpoints; frontend and backend TypeScript builds passed. **End-to-end model scoring has not been verified** because a provider authentication error occurred during the live evaluation attempt.
+
+**Why it matters:** Demonstrates how AI evaluation metrics and service health can be brought into one interface, while clearly separating a functioning UI from confirmed model-evaluation results.
+
+[View screenshots](#application-screenshots-and-current-status) · [Architecture guide](docs/PORTFOLIO_DEMO.md)
+
 ## Application screenshots and current status
 
 The application has a **React + TypeScript evaluation dashboard**, a **Node.js/Express API**, and a **Python/FastAPI evaluation service**.
