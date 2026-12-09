@@ -4,6 +4,28 @@ A web dashboard for evaluating LLM responses with [DeepEval](https://github.com/
 
 The app has a React + TypeScript frontend, an Express + TypeScript API, and a Python FastAPI evaluation service. The browser talks to Express; Express coordinates model calls and forwards evaluations to the Python service.
 
+## Application screenshots and current status
+
+The application has a **React + TypeScript evaluation dashboard**, a **Node.js/Express API**, and a **Python/FastAPI evaluation service**.
+
+### 1. Evaluation dashboard
+
+The browser-based evaluation workspace includes pages for LLM evaluation, RAG evaluation, existing-response evaluation and metric guidance. The captured dashboard overview shows the Express API as online and the evaluator as reachable.
+
+### 2. FastAPI evaluation service
+
+Interactive Swagger documentation is available at `/docs` while the FastAPI service is running. It exposes `POST /eval`, `GET /health`, `GET /example`, and `GET /metrics-info`.
+
+### Verification and limitations
+
+- **Verified:** React frontend loads in GitHub Codespaces; Express API and FastAPI evaluation service are reachable; TypeScript backend and frontend build checks pass.
+- **Not yet verified end-to-end:** The generated-response evaluation currently encounters an API provider authentication error (401). A displayed status indicator or Swagger interface does not prove successful LLM scoring.
+- **Limitations:** Demonstration RAG context is keyword-based and fixed rather than production vector retrieval; evaluation results are not persisted; no application authentication is implemented.
+
+**[Architecture and screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Build checks](https://github.com/Nhlaf/deepeval-evaluation-dashboard/actions)**
+
+> Real dashboard and Swagger screenshots have been captured during local testing. They will be linked here once committed to `docs/screenshots/`; screenshots of failed evaluations are intentionally excluded.
+
 ## Portfolio overview
 
 **Application type:** React + TypeScript dashboard, Express API and Python FastAPI evaluator.
