@@ -10,11 +10,15 @@ The application has a **React + TypeScript evaluation dashboard**, a **Node.js/E
 
 ### 1. Evaluation dashboard
 
-The browser-based evaluation workspace includes pages for LLM evaluation, RAG evaluation, existing-response evaluation and metric guidance. The captured dashboard overview shows the Express API as online and the evaluator as reachable.
+The browser-based evaluation workspace includes pages for LLM evaluation, RAG evaluation, existing-response evaluation and metric guidance. This real screenshot shows the Express API as online and the evaluator as reachable.
+
+![DeepEval React evaluation dashboard overview](docs/screenshots/dashboard-overview.png)
 
 ### 2. FastAPI evaluation service
 
 Interactive Swagger documentation is available at `/docs` while the FastAPI service is running. It exposes `POST /eval`, `GET /health`, `GET /example`, and `GET /metrics-info`.
+
+![FastAPI DeepEval evaluation service Swagger API documentation](docs/screenshots/fastapi-swagger.png)
 
 ### Verification and limitations
 
@@ -24,7 +28,7 @@ Interactive Swagger documentation is available at `/docs` while the FastAPI serv
 
 **[Architecture and screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Build checks](https://github.com/Nhlaf/deepeval-evaluation-dashboard/actions)**
 
-> Real dashboard and Swagger screenshots have been captured during local testing. They will be linked here once committed to `docs/screenshots/`; screenshots of failed evaluations are intentionally excluded.
+> These are authentic screenshots from local Codespaces testing. The screenshots show the interface and documented endpoints, not a completed end-to-end AI evaluation.
 
 ## Portfolio overview
 
@@ -32,7 +36,7 @@ Interactive Swagger documentation is available at `/docs` while the FastAPI serv
 
 **[Architecture diagram and demo recording checklist](docs/PORTFOLIO_DEMO.md)** · **[Automated build checks](https://github.com/Nhlaf/deepeval-evaluation-dashboard/actions)**
 
-**Screenshot status:** Actual running-app screenshots are still to be captured. This README deliberately avoids invented evaluation results or images.
+**Screenshot status:** Real screenshots of the dashboard overview and FastAPI Swagger documentation are included above. A screenshot of a successful model evaluation remains outstanding while the provider authentication error is investigated.
 
 
 ## Features
