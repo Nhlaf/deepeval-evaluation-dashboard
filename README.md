@@ -4,6 +4,15 @@ A web dashboard for evaluating LLM responses with [DeepEval](https://github.com/
 
 The app has a React + TypeScript frontend, an Express + TypeScript API, and a Python FastAPI evaluation service. The browser talks to Express; Express coordinates model calls and forwards evaluations to the Python service.
 
+## Portfolio overview
+
+**Application type:** React + TypeScript dashboard, Express API and Python FastAPI evaluator.
+
+**[Architecture diagram and demo recording checklist](docs/PORTFOLIO_DEMO.md)** · **[Automated build checks](https://github.com/Nhlaf/deepeval-evaluation-dashboard/actions)**
+
+**Screenshot status:** Actual running-app screenshots are still to be captured. This README deliberately avoids invented evaluation results or images.
+
+
 ## Features
 
 - **LLM evaluation:** generate an answer and evaluate its relevance to the prompt.
